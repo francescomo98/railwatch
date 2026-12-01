@@ -1,0 +1,51 @@
+name: RailWatch Evening Strike Check
+
+on:
+  schedule:
+    # 19:30 ora italiana di martedì e mercoledì (17:30 UTC in estate CEST, 18:30 UTC in inverno CET)
+    - cron: '30 17,18 * * 2,3'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check-strikes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check tomorrow strikes
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python -m railwatch.cli --mode evening_strikes
+          else
+            python -m railwatch.cli --mode evening_strikes --respect-schedule
+          fi
+
+      - name: Commit updated dashboard snapshot
+        run: |
+          if [ -f web/data/latest_report.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add web/data/latest_report.json
+            if ! git diff --cached --quiet; then
+              git commit -m "chore: update RailWatch evening snapshot"
+              git push
+            fi
+          fi

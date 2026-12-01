@@ -1,0 +1,98 @@
+{
+  "profile_name": "Verona PN ⇄ Padova (Mer/Gio)",
+  "timezone": "Europe/Rome",
+  "schedule": {
+    "morning_days": ["wed", "thu"],
+    "morning_hour": 6,
+    "evening_strike_days": ["tue", "wed"],
+    "evening_strike_hour": 19,
+    "evening_notify_only_if_strike": true
+  },
+  "outbound_route": {
+    "id": "outbound",
+    "name": "Andata: Verona Porta Nuova → Padova",
+    "origin_station_id": "S02430",
+    "origin_station_name": "VERONA PORTA NUOVA",
+    "target_station_id": "S02581",
+    "target_station_name": "PADOVA",
+    "destination_filters": ["PADOVA", "VENEZIA", "TRIESTE", "UDINE"],
+    "target_train_numbers": [3483],
+    "target_departure_time": "06:54",
+    "preceding_trains_count": 2,
+    "following_trains_count": 1,
+    "delay_warn_min": 5,
+    "delay_alert_min": 15
+  },
+  "return_route": {
+    "id": "return",
+    "name": "Ritorno: Padova → Verona Porta Nuova",
+    "origin_station_id": "S02581",
+    "origin_station_name": "PADOVA",
+    "target_station_id": "S02430",
+    "target_station_name": "VERONA PORTA NUOVA",
+    "destination_filters": ["VERONA", "MILANO", "BRESCIA", "TORINO", "BOLZANO", "BRENNERO"],
+    "target_train_numbers": [],
+    "target_departure_time": "",
+    "preceding_trains_count": 2,
+    "following_trains_count": 2,
+    "delay_warn_min": 5,
+    "delay_alert_min": 15
+  },
+  "rfi": {
+    "regions": ["Veneto"],
+    "corridor_keywords": [
+      "Verona",
+      "Vicenza",
+      "Padova",
+      "Venezia",
+      "Alta Velocità",
+      "Milano - Venezia",
+      "Milano – Venezia",
+      "Verona - Venezia",
+      "Verona – Venezia",
+      "Verona - Padova",
+      "Verona – Padova"
+    ],
+    "excluded_branch_keywords": [
+      "Belluno",
+      "Calalzo",
+      "Rovigo",
+      "Adria",
+      "Chioggia",
+      "Portogruaro",
+      "Conegliano",
+      "Montebelluna",
+      "Bassano",
+      "Schio",
+      "Treviso - Portogruaro",
+      "Treviso – Portogruaro",
+      "Treviso - Udine",
+      "Treviso – Udine",
+      "Padova - Calalzo",
+      "Padova – Calalzo",
+      "Vicenza - Schio",
+      "Vicenza – Schio",
+      "Vicenza - Treviso",
+      "Vicenza – Treviso",
+      "Verona - Rovigo",
+      "Verona – Rovigo",
+      "Verona - Mantova",
+      "Verona – Mantova",
+      "Verona - Brennero",
+      "Verona – Brennero",
+      "Verona - Bologna",
+      "Verona – Bologna"
+    ],
+    "updates_max_age_hours": 24
+  },
+  "strikes": {
+    "regions": ["Veneto"],
+    "lookahead_days": 7
+  },
+  "notifications": {
+    "telegram_enabled": true,
+    "email_enabled": false,
+    "dashboard_url": "",
+    "github_repo": ""
+  }
+}

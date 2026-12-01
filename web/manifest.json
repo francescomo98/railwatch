@@ -1,0 +1,11 @@
+{
+  "name": "RailWatch — Verona PN ⇄ Padova",
+  "short_name": "RailWatch",
+  "description": "Monitoraggio ritardi ferroviari, anomalie RFI e scioperi MIT per la tratta Verona Porta Nuova - Padova.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#0f172a",
+  "lang": "it-IT",
+  "icons": []
+}

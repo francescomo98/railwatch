@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>RailWatch — Verona PN ⇄ Padova</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🚆</span>
+        <div>
+          <h1 id="profileTitle">RailWatch</h1>
+          <p class="subtitle" id="generatedAt">Caricamento stato rete...</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="mode-pill" id="modeBadge">Rilevamento...</span>
+        <button id="refreshBtn" class="btn btn-primary" type="button">↻ Aggiorna</button>
+        <button id="settingsBtn" class="btn btn-secondary hidden" type="button">⚙ Impostazioni</button>
+      </div>
+    </header>
+
+    <section id="statusBanner" class="status-banner status-ok" aria-live="polite">
+      <div class="status-main">
+        <span id="statusDot" class="status-dot"></span>
+        <div>
+          <h2 id="statusHeading">Verifica in corso...</h2>
+          <p id="statusSub">Connessione alle fonti dati ferroviarie.</p>
+        </div>
+      </div>
+      <div id="sourcePills" class="source-pills"></div>
+    </section>
+
+    <section id="alertReasonsBox" class="alert-reasons hidden"></section>
+
+    <main class="grid-layout">
+      <!-- Colonna Principale: Tratta & Treni -->
+      <section class="card card-trains">
+        <div class="card-header">
+          <div>
+            <h3>Tabellone Direttrice</h3>
+            <p class="muted" id="routeSubtitle">Verona Porta Nuova → Padova</p>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Direzione viaggio">
+            <button id="tabOutbound" class="seg-btn active" type="button" role="tab" aria-selected="true">
+              Andata (VR → PD)
+            </button>
+            <button id="tabReturn" class="seg-btn" type="button" role="tab" aria-selected="false">
+              Ritorno (PD → VR)
+            </button>
+          </div>
+        </div>
+
+        <div id="targetTrainHero" class="target-hero hidden"></div>
+
+        <div id="routeErrorBox" class="inline-error hidden"></div>
+
+        <div class="table-wrap">
+          <table class="trains-table">
+            <thead>
+              <tr>
+                <th>Ora</th>
+                <th>Treno</th>
+                <th>Destinazione</th>
+                <th>Bin.</th>
+                <th>Stato</th>
+              </tr>
+            </thead>
+            <tbody id="trainsTableBody">
+              <tr>
+                <td colspan="5" class="empty-cell">Caricamento partenze...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Colonna Destra: Scioperi MIT + Anomalie RFI -->
+      <div class="side-stack">
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h3>Scioperi Ferroviari (MIT)</h3>
+              <p class="muted">Oggi, domani e prossimi 7 giorni</p>
+            </div>
+            <span id="strikesCounter" class="count-pill">0</span>
+          </div>
+          <div id="strikesContainer" class="list-stack">
+            <p class="muted">Caricamento calendario MIT...</p>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h3>Anomalie &amp; Avvisi RFI</h3>
+              <p class="muted" id="rfiSubtitle">Direttrice Verona–Vicenza–Padova–Venezia</p>
+            </div>
+            <div class="segmented segmented-sm" role="tablist" aria-label="Filtro RFI">
+              <button id="rfiCorridorBtn" class="seg-btn active" type="button">Direttrice</button>
+              <button id="rfiVenetoBtn" class="seg-btn" type="button">Tutto Veneto</button>
+            </div>
+          </div>
+          <div id="rfiContainer" class="list-stack">
+            <p class="muted">Caricamento feed RFI...</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="quick-links">
+      <span>Link ufficiali rapidi:</span>
+      <a id="linkVT" href="http://www.viaggiatreno.it/infomobilita/index.jsp" target="_blank" rel="noopener">ViaggiaTreno Live</a>
+      <a id="linkRFI" href="https://www.rfi.it/it/news-e-media/infomobilita.html" target="_blank" rel="noopener">RFI Infomobilità</a>
+      <a id="linkMIT" href="https://scioperi.mit.gov.it/mit2/public/scioperi" target="_blank" rel="noopener">Portale Scioperi MIT</a>
+      <a id="linkGHA" class="hidden" href="#" target="_blank" rel="noopener">↻ Aggiorna via GitHub Actions</a>
+    </footer>
+  </div>
+
+  <!-- Modale Impostazioni (visibile in modalità locale) -->
+  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Impostazioni RailWatch</h3>
+        <button id="closeModalBtn" class="icon-btn" type="button" aria-label="Chiudi">✕</button>
+      </div>
+      <form id="settingsForm" class="settings-form">
+        <div class="form-row">
+          <label for="cfgOriginSearch">Cerca stazione di partenza (ViaggiaTreno)</label>
+          <div class="search-inline">
+            <input id="cfgOriginSearch" type="text" placeholder="Es. VERONA PORTA NUOVA" />
+            <button id="searchStationBtn" type="button" class="btn btn-secondary">Cerca</button>
+          </div>
+          <div id="stationResults" class="station-results"></div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="cfgOriginId">Codice Stazione Partenza</label>
+            <input id="cfgOriginId" type="text" required />
+          </div>
+          <div class="form-row">
+            <label for="cfgOriginName">Nome Stazione Partenza</label>
+            <input id="cfgOriginName" type="text" required />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="cfgTargetTrain">Numero Treno Target</label>
+            <input id="cfgTargetTrain" type="number" placeholder="3483" />
+          </div>
+          <div class="form-row">
+            <label for="cfgTargetTime">Orario Partenza Target (HH:MM)</label>
+            <input id="cfgTargetTime" type="text" placeholder="06:54" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="cfgWarnMin">Soglia Avviso Ritardo (min)</label>
+            <input id="cfgWarnMin" type="number" min="1" max="120" required />
+          </div>
+          <div class="form-row">
+            <label for="cfgAlertMin">Soglia Critica Ritardo (min)</label>
+            <input id="cfgAlertMin" type="number" min="1" max="240" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="cfgDestFilters">Filtri Destinazione Andata (separati da virgola)</label>
+          <input id="cfgDestFilters" type="text" placeholder="PADOVA, VENEZIA, TRIESTE, UDINE" />
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="cfgGithubRepo">Repo GitHub (opzionale, es. utente/railwatch)</label>
+            <input id="cfgGithubRepo" type="text" placeholder="username/railwatch" />
+          </div>
+          <div class="form-row">
+            <label for="cfgDashboardUrl">URL GitHub Pages (opzionale)</label>
+            <input id="cfgDashboardUrl" type="url" placeholder="https://username.github.io/railwatch/" />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <span id="settingsFeedback" class="muted"></span>
+          <button type="submit" class="btn btn-primary">Salva configurazione</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
