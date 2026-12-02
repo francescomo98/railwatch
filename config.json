@@ -92,7 +92,7 @@
   "notifications": {
     "telegram_enabled": true,
     "email_enabled": false,
-    "dashboard_url": "",
-    "github_repo": ""
+    "dashboard_url": "https://francescomo98.github.io/railwatch/",
+    "github_repo": "francescomo98/railwatch"
   }
 }
