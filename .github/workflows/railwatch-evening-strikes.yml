@@ -2,8 +2,9 @@ name: RailWatch Evening Strike Check
 
 on:
   schedule:
-    # 19:30 ora italiana di martedì e mercoledì (17:30 UTC in estate CEST, 18:30 UTC in inverno CET)
-    - cron: '30 17,18 * * 2,3'
+    # 19:32 ora italiana di martedì e mercoledì (CET/CEST automatico)
+    - cron: '32 19 * * 2,3'
+      timezone: 'Europe/Rome'
   workflow_dispatch:
 
 permissions:
@@ -32,11 +33,7 @@ jobs:
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            python -m railwatch.cli --mode evening_strikes
-          else
-            python -m railwatch.cli --mode evening_strikes --respect-schedule
-          fi
+          python -m railwatch.cli --mode evening_strikes
 
       - name: Commit updated dashboard snapshot
         run: |
