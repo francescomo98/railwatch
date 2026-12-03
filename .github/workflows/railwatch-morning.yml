@@ -2,10 +2,12 @@ name: RailWatch Morning Check
 
 on:
   schedule:
-    # 06:05 ora italiana (04:05 UTC in estate CEST, 05:05 UTC in inverno CET) — Riepilogo fisso
-    - cron: '05 4,5 * * 3,4'
-    # 06:30 ora italiana (04:30 UTC in estate CEST, 05:30 UTC in inverno CET) — Check sicurezza alert-only
-    - cron: '30 4,5 * * 3,4'
+    # 06:07 ora italiana di mercoledì e giovedì (CET/CEST automatico) — Riepilogo fisso
+    - cron: '7 6 * * 3,4'
+      timezone: 'Europe/Rome'
+    # 06:32 ora italiana di mercoledì e giovedì (CET/CEST automatico) — Check sicurezza alert-only
+    - cron: '32 6 * * 3,4'
+      timezone: 'Europe/Rome'
   workflow_dispatch:
     inputs:
       mode:
@@ -47,10 +49,10 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             MODE="${{ inputs.mode }}"
             python -m railwatch.cli --mode "$MODE"
-          elif [ "${{ github.event.schedule }}" = "30 4,5 * * 3,4" ]; then
-            python -m railwatch.cli --mode morning_alert_only --respect-schedule
+          elif [ "${{ github.event.schedule }}" = "32 6 * * 3,4" ]; then
+            python -m railwatch.cli --mode morning_alert_only
           else
-            python -m railwatch.cli --mode morning --respect-schedule
+            python -m railwatch.cli --mode morning
           fi
 
       - name: Commit updated dashboard snapshot
