@@ -50,9 +50,9 @@ jobs:
             MODE="${{ inputs.mode }}"
             python -m railwatch.cli --mode "$MODE"
           elif [ "${{ github.event.schedule }}" = "32 6 * * 3,4" ]; then
-            python -m railwatch.cli --mode morning_alert_only
+            python -m railwatch.cli --mode morning_alert_only --respect-calendar
           else
-            python -m railwatch.cli --mode morning
+            python -m railwatch.cli --mode morning --respect-calendar
           fi
 
       - name: Commit updated dashboard snapshot

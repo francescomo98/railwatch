@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 from typing import List, Optional
 
+from railwatch.calendar_guard import should_run_for_calendar
 from railwatch.config import DEFAULT_OUTPUT_PATH, load_config, load_dotenv
 from railwatch.notifiers.email_smtp import send_email_smtp
 from railwatch.notifiers.formatter import (
@@ -44,6 +45,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--respect-schedule",
         action="store_true",
         help="Salta l'esecuzione se l'ora locale Europe/Rome è fuori dalla finestra pianificata.",
+    )
+    parser.add_argument(
+        "--respect-calendar",
+        action="store_true",
+        help="Salta l'esecuzione se il giorno di riferimento è festivo, in pausa o fuori periodo lezioni.",
     )
     parser.add_argument(
         "--dry-run",
@@ -98,6 +104,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.respect_schedule:
         ok, reason = should_run_now(args.mode, cfg.get("schedule", {}))
         print(f"[Schedule Guard] {reason}")
+        if not ok:
+            return 0
+
+    if args.respect_calendar:
+        ok, reason = should_run_for_calendar(args.mode, cfg.get("calendar", {}))
+        print(f"[Calendar Guard] {reason}")
         if not ok:
             return 0
 

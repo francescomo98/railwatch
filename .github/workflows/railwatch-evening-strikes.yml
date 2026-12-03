@@ -33,7 +33,11 @@ jobs:
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
         run: |
-          python -m railwatch.cli --mode evening_strikes
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python -m railwatch.cli --mode evening_strikes
+          else
+            python -m railwatch.cli --mode evening_strikes --respect-calendar
+          fi
 
       - name: Commit updated dashboard snapshot
         run: |

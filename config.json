@@ -8,6 +8,48 @@
     "evening_strike_hour": 19,
     "evening_notify_only_if_strike": true
   },
+  "calendar": {
+    "enabled": true,
+    "skip_italian_holidays": true,
+    "recurring_holidays": [
+      {
+        "month": 6,
+        "day": 13,
+        "name": "Sant'Antonio (Patrono di Padova)"
+      }
+    ],
+    "active_periods": [
+      {
+        "start": "2026-09-28",
+        "end": "2027-01-16",
+        "name": "UNIPD 1° Semestre A.A. 2026/2027"
+      },
+      {
+        "start": "2027-02-22",
+        "end": "2027-06-12",
+        "name": "UNIPD 2° Semestre A.A. 2026/2027"
+      }
+    ],
+    "skip_ranges": [
+      {
+        "start": "2026-12-24",
+        "end": "2027-01-06",
+        "name": "Vacanze di Natale UNIPD"
+      },
+      {
+        "start": "2027-03-26",
+        "end": "2027-03-30",
+        "name": "Vacanze di Pasqua UNIPD"
+      }
+    ],
+    "skip_dates": [
+      {
+        "date": "2027-04-26",
+        "name": "Festa Giustinianea / sospensione UNIPD"
+      }
+    ],
+    "extra_active_dates": []
+  },
   "outbound_route": {
     "id": "outbound",
     "name": "Andata: Verona Porta Nuova → Padova",
