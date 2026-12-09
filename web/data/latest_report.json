@@ -1,11 +1,12 @@
 {
-  "generated_at": "2026-12-09T15:25:36.941749+01:00",
-  "generated_at_label": "Mercoledì 09/12/2026 ore 15:25",
+  "generated_at": "2026-12-09T15:40:50.466197+01:00",
+  "generated_at_label": "Mercoledì 09/12/2026 ore 15:40",
   "profile_name": "Verona PN ⇄ Padova (Mer/Gio)",
   "overall_status": "ALERT",
   "has_morning_alert": true,
   "alert_reasons": [
-    "Fonte mit_strikes non raggiungibile"
+    "Fonte mit_strikes non raggiungibile",
+    "1 treno/i in ritardo ≥ 5 min (max +7 min)"
   ],
   "has_tomorrow_strike": false,
   "outbound": {
@@ -21,7 +22,7 @@
     ],
     "delay_warn_min": 5,
     "delay_alert_min": 15,
-    "status": "OK",
+    "status": "WARN",
     "target_train": null,
     "preceding_trains": [],
     "following_trains": [
@@ -30,16 +31,16 @@
         "category": "REG",
         "destination": "VENEZIA S.LUCIA",
         "scheduled_departure": "15:22",
-        "delay_min": null,
+        "delay_min": 7,
         "platform_planned": "10",
         "platform_actual": "10",
-        "status": "SCHEDULED",
+        "status": "DELAYED",
         "origin_station_id": "S02430",
         "is_target": false,
-        "running": false,
-        "not_departed": true,
+        "running": true,
+        "not_departed": false,
         "provvedimento": 0,
-        "status_label": "Programmato"
+        "status_label": "+7 min"
       }
     ],
     "corridor_trains": [
@@ -48,32 +49,32 @@
         "category": "REG",
         "destination": "VENEZIA S.LUCIA",
         "scheduled_departure": "15:22",
-        "delay_min": null,
+        "delay_min": 7,
         "platform_planned": "10",
         "platform_actual": "10",
-        "status": "SCHEDULED",
+        "status": "DELAYED",
         "origin_station_id": "S02430",
         "is_target": false,
-        "running": false,
-        "not_departed": true,
+        "running": true,
+        "not_departed": false,
         "provvedimento": 0,
-        "status_label": "Programmato"
+        "status_label": "+7 min"
       },
       {
         "train_number": 9733,
         "category": "TRENO",
         "destination": "VENEZIA S.LUCIA",
         "scheduled_departure": "15:30",
-        "delay_min": 5,
+        "delay_min": 4,
         "platform_planned": "4",
-        "platform_actual": "",
-        "status": "DELAYED",
+        "platform_actual": "4",
+        "status": "ON_TIME",
         "origin_station_id": "S01700",
         "is_target": false,
         "running": true,
         "not_departed": false,
         "provvedimento": 0,
-        "status_label": "+5 min"
+        "status_label": "+4 min (lieve)"
       },
       {
         "train_number": 17221,
@@ -96,7 +97,7 @@
         "category": "TRENO",
         "destination": "VENEZIA S.LUCIA",
         "scheduled_departure": "16:00",
-        "delay_min": 2,
+        "delay_min": 3,
         "platform_planned": "4",
         "platform_actual": "",
         "status": "ON_TIME",
@@ -105,7 +106,7 @@
         "running": true,
         "not_departed": false,
         "provvedimento": 0,
-        "status_label": "+2 min (lieve)"
+        "status_label": "+3 min (lieve)"
       },
       {
         "train_number": 3505,
@@ -128,16 +129,16 @@
         "category": "TRENO",
         "destination": "TRIESTE CENTRALE",
         "scheduled_departure": "16:30",
-        "delay_min": 5,
+        "delay_min": 3,
         "platform_planned": "4",
         "platform_actual": "",
-        "status": "DELAYED",
+        "status": "ON_TIME",
         "origin_station_id": "S01700",
         "is_target": false,
         "running": true,
         "not_departed": false,
         "provvedimento": 0,
-        "status_label": "+5 min"
+        "status_label": "+3 min (lieve)"
       },
       {
         "train_number": 17227,
@@ -170,11 +171,27 @@
         "not_departed": true,
         "provvedimento": 0,
         "status_label": "Programmato"
+      },
+      {
+        "train_number": 85,
+        "category": "EC",
+        "destination": "VENEZIA S.LUCIA",
+        "scheduled_departure": "17:10",
+        "delay_min": 1,
+        "platform_planned": "3",
+        "platform_actual": "",
+        "status": "ON_TIME",
+        "origin_station_id": "S02001",
+        "is_target": false,
+        "running": true,
+        "not_departed": false,
+        "provvedimento": 0,
+        "status_label": "+1 min (lieve)"
       }
     ],
-    "delayed_count": 0,
+    "delayed_count": 1,
     "cancelled_count": 0,
-    "max_delay_min": 0,
+    "max_delay_min": 7,
     "error": null
   },
   "return_route": {
@@ -193,27 +210,11 @@
     "preceding_trains": [],
     "following_trains": [
       {
-        "train_number": 9740,
-        "category": "TRENO",
-        "destination": "MILANO CENTRALE",
-        "scheduled_departure": "15:16",
-        "delay_min": 0,
-        "platform_planned": "3",
-        "platform_actual": "3",
-        "status": "ON_TIME",
-        "origin_station_id": "S02593",
-        "is_target": false,
-        "running": true,
-        "not_departed": false,
-        "provvedimento": 0,
-        "status_label": "In orario"
-      },
-      {
         "train_number": 3498,
         "category": "REG",
         "destination": "VERONA PORTA NUOVA",
         "scheduled_departure": "15:40",
-        "delay_min": 0,
+        "delay_min": 1,
         "platform_planned": "3",
         "platform_actual": "",
         "status": "ON_TIME",
@@ -222,7 +223,7 @@
         "running": true,
         "not_departed": false,
         "provvedimento": 0,
-        "status_label": "In orario"
+        "status_label": "+1 min (lieve)"
       },
       {
         "train_number": 17204,
@@ -245,6 +246,22 @@
         "category": "EC",
         "destination": "BRENNERO",
         "scheduled_departure": "16:03",
+        "delay_min": 4,
+        "platform_planned": "3",
+        "platform_actual": "",
+        "status": "ON_TIME",
+        "origin_station_id": "S02593",
+        "is_target": false,
+        "running": true,
+        "not_departed": false,
+        "provvedimento": 0,
+        "status_label": "+4 min (lieve)"
+      },
+      {
+        "train_number": 16026,
+        "category": "REG",
+        "destination": "BRESCIA",
+        "scheduled_departure": "16:40",
         "delay_min": null,
         "platform_planned": "3",
         "platform_actual": "",
@@ -259,27 +276,11 @@
     ],
     "corridor_trains": [
       {
-        "train_number": 9740,
-        "category": "TRENO",
-        "destination": "MILANO CENTRALE",
-        "scheduled_departure": "15:16",
-        "delay_min": 0,
-        "platform_planned": "3",
-        "platform_actual": "3",
-        "status": "ON_TIME",
-        "origin_station_id": "S02593",
-        "is_target": false,
-        "running": true,
-        "not_departed": false,
-        "provvedimento": 0,
-        "status_label": "In orario"
-      },
-      {
         "train_number": 3498,
         "category": "REG",
         "destination": "VERONA PORTA NUOVA",
         "scheduled_departure": "15:40",
-        "delay_min": 0,
+        "delay_min": 1,
         "platform_planned": "3",
         "platform_actual": "",
         "status": "ON_TIME",
@@ -288,7 +289,7 @@
         "running": true,
         "not_departed": false,
         "provvedimento": 0,
-        "status_label": "In orario"
+        "status_label": "+1 min (lieve)"
       },
       {
         "train_number": 17204,
@@ -311,16 +312,16 @@
         "category": "EC",
         "destination": "BRENNERO",
         "scheduled_departure": "16:03",
-        "delay_min": null,
+        "delay_min": 4,
         "platform_planned": "3",
         "platform_actual": "",
-        "status": "SCHEDULED",
+        "status": "ON_TIME",
         "origin_station_id": "S02593",
         "is_target": false,
-        "running": false,
-        "not_departed": true,
+        "running": true,
+        "not_departed": false,
         "provvedimento": 0,
-        "status_label": "Programmato"
+        "status_label": "+4 min (lieve)"
       },
       {
         "train_number": 16026,
@@ -357,7 +358,7 @@
     ],
     "delayed_count": 0,
     "cancelled_count": 0,
-    "max_delay_min": 1,
+    "max_delay_min": 4,
     "error": null
   },
   "rfi_corridor_alerts": [
@@ -411,28 +412,28 @@
     {
       "name": "viaggiatreno_outbound",
       "ok": true,
-      "latency_ms": 1498,
+      "latency_ms": 1368,
       "error": null,
-      "items_count": 23
+      "items_count": 25
     },
     {
       "name": "viaggiatreno_return",
       "ok": true,
-      "latency_ms": 1735,
+      "latency_ms": 1404,
       "error": null,
-      "items_count": 38
+      "items_count": 37
     },
     {
       "name": "rfi",
       "ok": true,
-      "latency_ms": 1466,
+      "latency_ms": 1297,
       "error": null,
       "items_count": 2
     },
     {
       "name": "mit_strikes",
       "ok": false,
-      "latency_ms": 31465,
+      "latency_ms": 32184,
       "error": "Errore HTTP su https://scioperi.mit.gov.it/mit2/public/scioperi/rss: <urlopen error timed out>",
       "items_count": 0
     }
