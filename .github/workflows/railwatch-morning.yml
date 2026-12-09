@@ -1,17 +1,10 @@
 name: RailWatch Morning Check
 
 on:
-  schedule:
-    # 06:07 ora italiana di mercoledì e giovedì (CET/CEST automatico) — Riepilogo fisso
-    - cron: '7 6 * * 3,4'
-      timezone: 'Europe/Rome'
-    # 06:32 ora italiana di mercoledì e giovedì (CET/CEST automatico) — Check sicurezza alert-only
-    - cron: '32 6 * * 3,4'
-      timezone: 'Europe/Rome'
   workflow_dispatch:
     inputs:
       mode:
-        description: "Modalità di esecuzione manuale"
+        description: "Modalità di esecuzione"
         required: true
         default: "morning"
         type: choice
@@ -19,6 +12,11 @@ on:
           - morning
           - morning_alert_only
           - snapshot
+      respect_calendar:
+        description: "Salta festività e pause UNIPD (usa true per cron esterno)"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -46,14 +44,12 @@ jobs:
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            MODE="${{ inputs.mode }}"
-            python -m railwatch.cli --mode "$MODE"
-          elif [ "${{ github.event.schedule }}" = "32 6 * * 3,4" ]; then
-            python -m railwatch.cli --mode morning_alert_only --respect-calendar
-          else
-            python -m railwatch.cli --mode morning --respect-calendar
+          MODE="${{ inputs.mode || 'morning' }}"
+          ARGS="--mode $MODE"
+          if [ "${{ inputs.respect_calendar }}" = "true" ]; then
+            ARGS="$ARGS --respect-calendar"
           fi
+          python -m railwatch.cli $ARGS
 
       - name: Commit updated dashboard snapshot
         run: |

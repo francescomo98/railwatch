@@ -1,11 +1,13 @@
 name: RailWatch Evening Strike Check
 
 on:
-  schedule:
-    # 19:32 ora italiana di martedì e mercoledì (CET/CEST automatico)
-    - cron: '32 19 * * 2,3'
-      timezone: 'Europe/Rome'
   workflow_dispatch:
+    inputs:
+      respect_calendar:
+        description: "Salta festività e pause UNIPD (usa true per cron esterno)"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -33,11 +35,11 @@ jobs:
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            python -m railwatch.cli --mode evening_strikes
-          else
-            python -m railwatch.cli --mode evening_strikes --respect-calendar
+          ARGS="--mode evening_strikes"
+          if [ "${{ inputs.respect_calendar }}" = "true" ]; then
+            ARGS="$ARGS --respect-calendar"
           fi
+          python -m railwatch.cli $ARGS
 
       - name: Commit updated dashboard snapshot
         run: |
